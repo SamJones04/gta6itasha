@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VICE ITASHA // VI ARCHIVE</title>
+  <style>
+    :root {
+      --bg-deep: #0d0618;
+      --bg-card: #160b28;
+      --bg-header: rgba(13, 6, 24, 0.92);
+      --neon-pink: #ff2a85;
+      --neon-coral: #ff7b54;
+      --neon-cyan: #00f0ff;
+      --text-main: #ffffff;
+      --text-muted: #b5a3cc;
+      --border-glow: rgba(255, 42, 133, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 42, 133, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.12), transparent 45%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top Left Text-Only Banner */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-glow);
+      padding: 1rem 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-style: italic;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-coral), var(--neon-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 24px rgba(255, 42, 133, 0.3);
+    }
+
+    .logo-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      font-style: normal;
+      color: var(--neon-cyan);
+      margin-top: 2px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Vehicle Card: Mobile Stacked (Image Top, Info Below) */
+    .car-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .car-card:hover {
+      border-color: var(--neon-cyan);
+    }
+
+    /* 16:9 Standard TV Aspect Ratio Container */
+    .image-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #07030e;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Info Panel */
+    .info-panel {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.95rem;
+    }
+
+    .spec-group {
+      border-left: 3px solid var(--neon-pink);
+      padding-left: 0.75rem;
+    }
+
+    .spec-group:nth-child(even) {
+      border-left-color: var(--neon-cyan);
+    }
+
+    .spec-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .spec-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .spec-value.highlight {
+      color: var(--neon-coral);
+    }
+
+    .status-banner {
+      background: rgba(255, 42, 133, 0.12);
+      border: 1px solid var(--neon-pink);
+      color: #ffd6e7;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* Desktop Layout: Image Left, Info Right */
+    @media (min-width: 768px) {
+      main {
+        padding: 2.25rem 1.5rem 4rem;
+        gap: 2rem;
+      }
+
+      .car-card {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .image-wrapper {
+        width: 60%;
+      }
+
+      .info-panel {
+        width: 40%;
+        padding: 1.75rem 2rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .spec-value {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="logo-text">Vice City Itasha</div>
+        <span class="logo-sub">GTA 6 VEHICLE &amp; LIVERY ARCHIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="gallery"></main>
+
+  <script>
+
+    function shuffleCars(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+fetch("cars.json")
+  .then(response => {
+    if (!response.ok) throw new Error("Could not load cars.json");
+    return response.json();
+  })
+  .then(data => renderCars(shuffleCars(data)))
+  .catch(err => {
+    gallery.innerHTML = `
+      <div class="status-banner">
+        <strong>Unable to load cars.json:</strong> Make sure <code>cars.json</code> is in the same folder as <code>index.html</code> and opened via Acode's HTTP / Local Server preview (not raw file://).
+      </div>
+    `;
+    console.error(err);
+  });
+
+    const gallery = document.getElementById("gallery");
+
+    function renderCars(cars) {
+      if (!cars || cars.length === 0) {
+        gallery.innerHTML = '<div class="status-banner">No vehicles found in cars.json.</div>';
+        return;
+      }
+
+      gallery.innerHTML = cars.map(car => `
+        <article class="car-card">
+          <div class="image-wrapper">
+            <img src="${car.image}" alt="${car.vehicleModel} - ${car.liveryName}" loading="lazy" />
+          </div>
+          <div class="info-panel">
+            <div class="spec-group">
+              <div class="spec-label">Vehicle Model</div>
+              <div class="spec-value">${car.vehicleModel}</div>
+            </div>
+            <div class="spec-group">
+              <div class="spec-label">Livery Name</div>
+              <div class="spec-value highlight">${car.liveryName}</div>
+            </div>
+            <div class="spec-group">
+              <div class="spec-label">Location of Livery</div>
+              <div class="spec-value">${car.liveryLocation}</div>
+            </div>
+            <div class="spec-group">
+              <div class="spec-label">Locations of Vehicle</div>
+              <div class="spec-value">${car.vehicleLocations}</div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    
+  </script>
+
+</body>
+</html>
