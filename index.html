@@ -119,6 +119,28 @@
       display: block;
     }
 
+    /* Optional NEWLY ADDED label, positioned over the image */
+    .newly-added-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      background: linear-gradient(110deg, var(--neon-pink), #a52cff);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-transform: uppercase;
+      box-shadow: 0 3px 14px rgba(255, 42, 133, 0.4);
+      pointer-events: none;
+    }
+
     /* Info Panel */
     .info-panel {
       padding: 1.25rem 1.5rem;
@@ -243,6 +265,7 @@ fetch("cars.json")
       gallery.innerHTML = cars.map(car => `
         <article class="car-card">
           <div class="image-wrapper">
+            ${car.newlyAdded ? '<span class="newly-added-tag">NEWLY ADDED</span>' : ''}
             <img src="${car.image}" alt="${car.vehicleModel} - ${car.liveryName}" loading="lazy" />
           </div>
           <div class="info-panel">
