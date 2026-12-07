@@ -212,6 +212,18 @@
       .spec-value {
         font-size: 1.15rem;
       }
+
+      .spec-value a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--neon-cyan);
+  transition: color 0.2s ease;
+}
+
+.spec-value a:hover {
+  color: var(--neon-pink);
+  border-bottom-color: var(--neon-pink);
+}
     }
   </style>
 </head>
@@ -281,10 +293,14 @@ fetch("cars.json")
               <div class="spec-label">Location of Livery</div>
               <div class="spec-value">${car.liveryLocation}</div>
             </div>
-            <div class="spec-group">
-              <div class="spec-label">Locations of Vehicle</div>
-              <div class="spec-value">${car.vehicleLocations}</div>
-            </div>
+<div class="spec-group">
+  <div class="spec-label">Locations of Vehicle</div>
+  <div class="spec-value">
+    ${car.vehicleLocationLink
+      ? `<a href="${car.vehicleLocationLink}" target="_blank" rel="noopener noreferrer">${car.vehicleLocations}</a>`
+      : car.vehicleLocations}
+  </div>
+</div>
           </div>
         </article>
       `).join("");
